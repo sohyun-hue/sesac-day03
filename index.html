@@ -118,6 +118,13 @@
     .card-number { color: #718d37; font-family: var(--serif); font-size: 15px; }
     .card h3 { margin: 28px 0 8px; font-size: 19px; letter-spacing: -.04em; }
     .card p { margin: 0; color: var(--muted); font-size: 13px; }
+    .experience-cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .experience-card { min-height: 250px; }
+    .experience-card h3 { margin-top: 20px; }
+    .experience-details { display: grid; gap: 14px; margin: 18px 0 0; }
+    .experience-details div { display: grid; grid-template-columns: 58px 1fr; gap: 10px; }
+    .experience-details dt { color: var(--ink); font-size: 12px; font-weight: 700; }
+    .experience-details dd { margin: 0; color: var(--muted); font-size: 13px; }
 
     footer { display: flex; justify-content: space-between; padding: 19px 0 25px; border-top: 1px solid var(--line); color: var(--muted); font-size: 11px; }
 
@@ -134,8 +141,10 @@
       .section-head { grid-template-columns: 1fr; gap: 18px; }
       .section-head { margin-bottom: 28px; }
       .cards { grid-template-columns: 1fr; }
+      .experience-cards { grid-template-columns: 1fr; }
       .card { min-height: 175px; }
       .card h3 { margin-top: 20px; }
+      .experience-card { min-height: auto; }
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
@@ -151,6 +160,7 @@
         <a href="#education">전공</a>
         <a href="#career">관심 직무</a>
         <a href="#reason">선택 이유</a>
+        <a href="#experiences">경험</a>
       </nav>
     </header>
 
@@ -189,6 +199,45 @@
             <span class="card-number">03</span>
             <h3>고른 이유</h3>
             <p>하고 싶어서</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="experiences">
+        <div class="section-head">
+          <p class="section-label">02 / 경험</p>
+          <div>
+            <h2>경험에서 배운 점</h2>
+          </div>
+        </div>
+        <div class="experience-cards">
+          <article class="card experience-card">
+            <span class="card-number">01</span>
+            <h3>학과 소식지 독자 설문 정리</h3>
+            <dl class="experience-details">
+              <div>
+                <dt>한 일</dt>
+                <dd>설문 답 50개를 읽고 자주 나온 불편을 세 가지로 묶었습니다.</dd>
+              </div>
+              <div>
+                <dt>배운 점</dt>
+                <dd>사람들이 쓴 말을 그대로 모아 보면 불편이 보인다는 것을 배웠습니다.</dd>
+              </div>
+            </dl>
+          </article>
+          <article class="card experience-card">
+            <span class="card-number">02</span>
+            <h3>도서관 무인 대출기 안내 봉사</h3>
+            <dl class="experience-details">
+              <div>
+                <dt>한 일</dt>
+                <dd>처음 쓰는 이용자에게 대출기 사용법을 안내했습니다.</dd>
+              </div>
+              <div>
+                <dt>배운 점</dt>
+                <dd>사람들이 막히는 화면이 서로 비슷하다는 것을 배웠습니다.</dd>
+              </div>
+            </dl>
           </article>
         </div>
       </section>
