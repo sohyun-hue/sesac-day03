@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f5f3ed">
-  <meta name="description" content="배우고 만들며 성장하는 [이름]의 자기소개 페이지입니다.">
-  <title>[이름] | 자기소개</title>
+  <meta name="description" content="전소현의 전공과 관심 직무를 소개합니다.">
+  <title>전소현 | 자기소개</title>
   <style>
     :root {
       color-scheme: light;
@@ -119,25 +119,6 @@
     .card h3 { margin: 28px 0 8px; font-size: 19px; letter-spacing: -.04em; }
     .card p { margin: 0; color: var(--muted); font-size: 13px; }
 
-    .now { display: grid; grid-template-columns: 1fr 2fr; gap: 40px; align-items: start; }
-    .now-content { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
-    .now-item { padding-top: 16px; border-top: 2px solid var(--ink); }
-    .now-item h3 { margin: 0 0 10px; font-size: 16px; }
-    .now-item p { margin: 0; color: var(--muted); font-size: 13px; }
-    .tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 15px; }
-    .tag { padding: 5px 10px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); font-size: 11px; }
-
-    .contact {
-      display: flex;
-      align-items: end;
-      justify-content: space-between;
-      gap: 30px;
-      padding: 56px 0 66px;
-      border-top: 1px solid var(--line);
-    }
-    .contact h2 { max-width: 540px; }
-    .contact p { margin: 13px 0 0; color: var(--muted); font-size: 14px; }
-    .contact-link { flex: none; padding-bottom: 5px; border-bottom: 1px solid var(--ink); font-size: 14px; font-weight: 700; text-decoration: none; }
     footer { display: flex; justify-content: space-between; padding: 19px 0 25px; border-top: 1px solid var(--line); color: var(--muted); font-size: 11px; }
 
     @media (max-width: 700px) {
@@ -150,13 +131,11 @@
       .portrait { width: 210px; justify-self: center; }
       .portrait-mark { font-size: 90px; }
       section { padding: 58px 0; }
-      .section-head, .now { grid-template-columns: 1fr; gap: 18px; }
+      .section-head { grid-template-columns: 1fr; gap: 18px; }
       .section-head { margin-bottom: 28px; }
       .cards { grid-template-columns: 1fr; }
       .card { min-height: 175px; }
       .card h3 { margin-top: 20px; }
-      .now-content { gap: 22px 16px; }
-      .contact { align-items: start; flex-direction: column; padding: 48px 0; }
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
@@ -167,25 +146,24 @@
 <body>
   <div class="wrap">
     <header>
-      <a class="brand" href="#home">[이름] — ABOUT</a>
+      <a class="brand" href="#home">전소현 — ABOUT</a>
       <nav aria-label="페이지 메뉴">
-        <a href="#about">소개</a>
-        <a href="#interests">관심사</a>
-        <a href="#contact">연락</a>
+        <a href="#education">전공</a>
+        <a href="#career">관심 직무</a>
+        <a href="#reason">선택 이유</a>
       </nav>
     </header>
 
     <main>
       <section class="hero" id="home" style="border-top: 0;">
         <div>
-          <p class="eyebrow">안녕하세요, 반갑습니다</p>
-          <h1>배우고 만들며<br><em>성장하는</em> 사람,<br>[이름]입니다.</h1>
-          <p class="hero-copy">궁금한 것을 그냥 지나치지 않고, 작은 시도와 꾸준한 배움으로 나만의 답을 만들어 갑니다.</p>
+          <p class="eyebrow">자기소개</p>
+          <h1>전소현을<br>소개합니다.</h1>
+          <p class="hero-copy">전소현입니다. 기업경영에 관심이 있습니다.</p>
           <a class="button" href="#about">저를 더 알아보기 <span aria-hidden="true">↘</span></a>
         </div>
-        <div class="portrait" aria-label="나를 상징하는 그래픽">
-          <span class="portrait-mark" aria-hidden="true">나</span>
-          <span class="portrait-note">CURIOUS BY NATURE</span>
+        <div class="portrait" aria-hidden="true">
+          <span class="portrait-mark">전</span>
         </div>
       </section>
 
@@ -193,58 +171,32 @@
         <div class="section-head">
           <p class="section-label">01 / About me</p>
           <div>
-            <h2>천천히, 꾸준히<br>나만의 길을 만듭니다.</h2>
-            <p class="about-text">새로운 것을 배우고 직접 만들어 보는 과정을 좋아합니다. 아직 모르는 것이 많지만, 하나씩 익히고 시도하면서 어제보다 나은 오늘을 쌓아가고 있습니다. 이 문단을 나의 실제 이야기로 바꿔 보세요.</p>
+            <h2>저에 대해</h2>
           </div>
         </div>
-        <div class="cards" id="interests">
-          <article class="card">
+        <div class="cards">
+          <article class="card" id="education">
             <span class="card-number">01</span>
-            <h3>배우는 즐거움</h3>
-            <p>새로운 지식을 익히고, 배운 것을 내 방식으로 정리합니다.</p>
+            <h3>전공</h3>
+            <p>경제학부</p>
           </article>
-          <article class="card">
+          <article class="card" id="career">
             <span class="card-number">02</span>
-            <h3>직접 해보기</h3>
-            <p>작은 아이디어도 직접 만들어 보며 가능성을 발견합니다.</p>
+            <h3>관심 직무</h3>
+            <p>기업경영</p>
           </article>
-          <article class="card">
+          <article class="card" id="reason">
             <span class="card-number">03</span>
-            <h3>함께 나누기</h3>
-            <p>좋은 경험과 배움을 주변 사람들과 나누고 싶습니다.</p>
+            <h3>고른 이유</h3>
+            <p>하고 싶어서</p>
           </article>
         </div>
-      </section>
-
-      <section class="now">
-        <p class="section-label">02 / These days</p>
-        <div class="now-content">
-          <div class="now-item">
-            <h3>요즘 배우는 것</h3>
-            <p>코딩의 기초부터 하나씩 익히며 작은 웹 페이지와 프로그램을 만들고 있습니다.</p>
-            <div class="tags"><span class="tag">Python</span><span class="tag">HTML</span><span class="tag">새로운 도전</span></div>
-          </div>
-          <div class="now-item">
-            <h3>나를 움직이는 것</h3>
-            <p>호기심을 따라가다 보면 생각지 못한 곳에서 새로운 배움을 만납니다.</p>
-            <div class="tags"><span class="tag">호기심</span><span class="tag">꾸준함</span><span class="tag">만들기</span></div>
-          </div>
-        </div>
-      </section>
-
-      <section class="contact" id="contact">
-        <div>
-          <p class="section-label">03 / Say hello</p>
-          <h2>함께 이야기 나눠요.</h2>
-          <p>궁금한 점이나 나누고 싶은 이야기가 있다면 편하게 연락해 주세요.</p>
-        </div>
-        <a class="contact-link" href="mailto:your.email@example.com">your.email@example.com ↗</a>
       </section>
     </main>
 
     <footer>
-      <span>© 2026 [이름]</span>
-      <span>배우는 중, 만드는 중.</span>
+      <span>전소현</span>
+      <span>자기소개</span>
     </footer>
   </div>
 </body>
