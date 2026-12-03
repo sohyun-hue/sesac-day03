@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f3ed">
+  <meta name="description" content="배우고 만들며 성장하는 [이름]의 자기소개 페이지입니다.">
+  <title>[이름] | 자기소개</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f5f3ed;
+      --ink: #20221e;
+      --muted: #6f716a;
+      --line: #dcdad1;
+      --green: #c8f169;
+      --card: #fffefa;
+      --serif: Georgia, "Times New Roman", serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+      line-height: 1.65;
+    }
+    a { color: inherit; }
+    .wrap { width: min(1080px, calc(100% - 48px)); margin: 0 auto; }
+
+    header {
+      height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--line);
+    }
+    .brand { font-size: 14px; font-weight: 800; letter-spacing: -.04em; text-decoration: none; }
+    nav { display: flex; gap: 30px; }
+    nav a { color: var(--muted); font-size: 13px; text-decoration: none; }
+    nav a:hover, nav a:focus-visible { color: var(--ink); }
+
+    .hero {
+      min-height: 540px;
+      display: grid;
+      grid-template-columns: 1.35fr .65fr;
+      align-items: center;
+      gap: 64px;
+      padding: 86px 0 96px;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      margin: 0 0 22px;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+    .eyebrow::before { width: 8px; height: 8px; border-radius: 50%; background: #7ca52b; content: ""; }
+    h1 {
+      max-width: 680px;
+      margin: 0;
+      font-size: clamp(48px, 7.5vw, 88px);
+      line-height: 1.12;
+      letter-spacing: -.075em;
+      font-weight: 760;
+    }
+    h1 em { font-family: var(--serif); font-weight: 400; letter-spacing: -.065em; }
+    .hero-copy { max-width: 490px; margin: 24px 0 0; color: var(--muted); font-size: 16px; }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      gap: 18px;
+      margin-top: 30px;
+      padding: 13px 18px;
+      border: 1px solid var(--ink);
+      border-radius: 999px;
+      background: var(--ink);
+      color: white;
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform .2s ease, background .2s ease;
+    }
+    .button:hover { transform: translateY(-2px); background: #393b35; }
+    .button span { color: var(--green); font-size: 17px; }
+
+    .portrait {
+      position: relative;
+      display: grid;
+      place-items: center;
+      width: min(100%, 300px);
+      aspect-ratio: 4 / 5;
+      justify-self: end;
+      overflow: hidden;
+      border-radius: 48% 48% 10px 10px;
+      background: var(--green);
+    }
+    .portrait::before, .portrait::after { position: absolute; border: 1px solid rgba(32,34,30,.15); border-radius: 50%; content: ""; }
+    .portrait::before { width: 240px; height: 240px; }
+    .portrait::after { width: 190px; height: 190px; }
+    .portrait-mark { z-index: 1; font-family: var(--serif); font-size: 118px; line-height: 1; letter-spacing: -.12em; transform: translateX(-8px); }
+    .portrait-note { position: absolute; right: 17px; bottom: 18px; z-index: 2; padding: 7px 11px; border-radius: 30px; background: var(--card); font-size: 10px; font-weight: 700; }
+
+    section { padding: 78px 0; border-top: 1px solid var(--line); }
+    .section-head { display: grid; grid-template-columns: 1fr 2fr; gap: 40px; margin-bottom: 42px; }
+    .section-label { margin: 6px 0 0; color: var(--muted); font-size: 12px; font-weight: 700; letter-spacing: .11em; text-transform: uppercase; }
+    h2 { margin: 0; font-size: clamp(30px, 4vw, 48px); line-height: 1.2; letter-spacing: -.06em; }
+    .about-text { max-width: 650px; margin: 18px 0 0; color: var(--muted); font-size: 15px; }
+
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .card { min-height: 210px; padding: 24px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); }
+    .card-number { color: #718d37; font-family: var(--serif); font-size: 15px; }
+    .card h3 { margin: 28px 0 8px; font-size: 19px; letter-spacing: -.04em; }
+    .card p { margin: 0; color: var(--muted); font-size: 13px; }
+
+    .now { display: grid; grid-template-columns: 1fr 2fr; gap: 40px; align-items: start; }
+    .now-content { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+    .now-item { padding-top: 16px; border-top: 2px solid var(--ink); }
+    .now-item h3 { margin: 0 0 10px; font-size: 16px; }
+    .now-item p { margin: 0; color: var(--muted); font-size: 13px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 15px; }
+    .tag { padding: 5px 10px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); font-size: 11px; }
+
+    .contact {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 30px;
+      padding: 56px 0 66px;
+      border-top: 1px solid var(--line);
+    }
+    .contact h2 { max-width: 540px; }
+    .contact p { margin: 13px 0 0; color: var(--muted); font-size: 14px; }
+    .contact-link { flex: none; padding-bottom: 5px; border-bottom: 1px solid var(--ink); font-size: 14px; font-weight: 700; text-decoration: none; }
+    footer { display: flex; justify-content: space-between; padding: 19px 0 25px; border-top: 1px solid var(--line); color: var(--muted); font-size: 11px; }
+
+    @media (max-width: 700px) {
+      .wrap { width: min(100% - 36px, 520px); }
+      header { height: 64px; }
+      nav { gap: 15px; }
+      nav a { font-size: 11px; }
+      .hero { min-height: auto; grid-template-columns: 1fr; gap: 38px; padding: 72px 0 66px; }
+      .hero-copy { font-size: 14px; }
+      .portrait { width: 210px; justify-self: center; }
+      .portrait-mark { font-size: 90px; }
+      section { padding: 58px 0; }
+      .section-head, .now { grid-template-columns: 1fr; gap: 18px; }
+      .section-head { margin-bottom: 28px; }
+      .cards { grid-template-columns: 1fr; }
+      .card { min-height: 175px; }
+      .card h3 { margin-top: 20px; }
+      .now-content { gap: 22px 16px; }
+      .contact { align-items: start; flex-direction: column; padding: 48px 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="#home">[이름] — ABOUT</a>
+      <nav aria-label="페이지 메뉴">
+        <a href="#about">소개</a>
+        <a href="#interests">관심사</a>
+        <a href="#contact">연락</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" id="home" style="border-top: 0;">
+        <div>
+          <p class="eyebrow">안녕하세요, 반갑습니다</p>
+          <h1>배우고 만들며<br><em>성장하는</em> 사람,<br>[이름]입니다.</h1>
+          <p class="hero-copy">궁금한 것을 그냥 지나치지 않고, 작은 시도와 꾸준한 배움으로 나만의 답을 만들어 갑니다.</p>
+          <a class="button" href="#about">저를 더 알아보기 <span aria-hidden="true">↘</span></a>
+        </div>
+        <div class="portrait" aria-label="나를 상징하는 그래픽">
+          <span class="portrait-mark" aria-hidden="true">나</span>
+          <span class="portrait-note">CURIOUS BY NATURE</span>
+        </div>
+      </section>
+
+      <section id="about">
+        <div class="section-head">
+          <p class="section-label">01 / About me</p>
+          <div>
+            <h2>천천히, 꾸준히<br>나만의 길을 만듭니다.</h2>
+            <p class="about-text">새로운 것을 배우고 직접 만들어 보는 과정을 좋아합니다. 아직 모르는 것이 많지만, 하나씩 익히고 시도하면서 어제보다 나은 오늘을 쌓아가고 있습니다. 이 문단을 나의 실제 이야기로 바꿔 보세요.</p>
+          </div>
+        </div>
+        <div class="cards" id="interests">
+          <article class="card">
+            <span class="card-number">01</span>
+            <h3>배우는 즐거움</h3>
+            <p>새로운 지식을 익히고, 배운 것을 내 방식으로 정리합니다.</p>
+          </article>
+          <article class="card">
+            <span class="card-number">02</span>
+            <h3>직접 해보기</h3>
+            <p>작은 아이디어도 직접 만들어 보며 가능성을 발견합니다.</p>
+          </article>
+          <article class="card">
+            <span class="card-number">03</span>
+            <h3>함께 나누기</h3>
+            <p>좋은 경험과 배움을 주변 사람들과 나누고 싶습니다.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="now">
+        <p class="section-label">02 / These days</p>
+        <div class="now-content">
+          <div class="now-item">
+            <h3>요즘 배우는 것</h3>
+            <p>코딩의 기초부터 하나씩 익히며 작은 웹 페이지와 프로그램을 만들고 있습니다.</p>
+            <div class="tags"><span class="tag">Python</span><span class="tag">HTML</span><span class="tag">새로운 도전</span></div>
+          </div>
+          <div class="now-item">
+            <h3>나를 움직이는 것</h3>
+            <p>호기심을 따라가다 보면 생각지 못한 곳에서 새로운 배움을 만납니다.</p>
+            <div class="tags"><span class="tag">호기심</span><span class="tag">꾸준함</span><span class="tag">만들기</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="contact" id="contact">
+        <div>
+          <p class="section-label">03 / Say hello</p>
+          <h2>함께 이야기 나눠요.</h2>
+          <p>궁금한 점이나 나누고 싶은 이야기가 있다면 편하게 연락해 주세요.</p>
+        </div>
+        <a class="contact-link" href="mailto:your.email@example.com">your.email@example.com ↗</a>
+      </section>
+    </main>
+
+    <footer>
+      <span>© 2026 [이름]</span>
+      <span>배우는 중, 만드는 중.</span>
+    </footer>
+  </div>
+</body>
+</html>
